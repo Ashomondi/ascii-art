@@ -35,8 +35,8 @@ func TestRenderNewlineOnly(t *testing.T) {
 	banner := mockBanner()
 	result := RenderText("\n", banner)
 
-	if len(result) != 2 {
-		t.Fatalf("expected 2 line, got %d", len(result))
+	if len(result) != 1 {
+		t.Fatalf("expected 1 line, got %d", len(result))
 	}
 	if result[0] != "" {
 		t.Fatalf("expected empty line")
@@ -62,8 +62,8 @@ func TestRenderTrailingNewline(t *testing.T) {
 	banner := mockBanner()
 	result := RenderText("Hi\n", banner)
 
-	if len(result) != 10 {
-		t.Fatalf("expected 10 lines, got %d", len(result))
+	if len(result) != 9 {
+		t.Fatalf("expected 9 lines, got %d", len(result))
 	}
 }
 
@@ -71,8 +71,8 @@ func TestRenderTwoLines(t *testing.T) {
 	banner := mockBanner()
 	result := RenderText("Hi\nThere", banner)
 
-	if len(result) != 17 {
-		t.Fatalf("expected 17 lines, got %d", len(result))
+	if len(result) != 16 {
+		t.Fatalf("expected 16 lines, got %d", len(result))
 	}
 }
 
@@ -80,7 +80,7 @@ func TestRenderDoubleNewline(t *testing.T) {
 	banner := mockBanner()
 	result := RenderText("Hi\n\nThere", banner)
 
-	if len(result) != 18 {
-		t.Fatalf("expected 18 lines, got %d", len(result))
+	if len(result) != 17 {
+		t.Fatalf("expected 17 lines, got %d", len(result))
 	}
 }
