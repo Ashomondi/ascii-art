@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-**Ascii-art** is a Go program that receives a string as input and returns it in a **graphic representation using ASCII characters**. It allows you to characters by rendering any text with ASCII art.  
+**Ascii-art** is a Go program that receives a string as input and returns it in a **graphic representation using ASCII characters**. It allows you to display characters by rendering text with ASCII art.  
 
-The program supports letters, numbers, spaces, special characters, and newline characters (`\n`). ASCII art is rendered according to predefined banner templates.
+The program supports letters, numbers, spaces, special characters, and newline characters (`\n`). ASCII art is rendered according to predefined banner templates: shadow.txt, standard.txt and thinketoy.txt.
 
 ---
 
@@ -36,6 +36,7 @@ The program supports letters, numbers, spaces, special characters, and newline c
 
 Example for `' '`, `'!'`, and `'"'` (dots `.` represent spaces):
 
+```
 ......
 ......
 ......
@@ -65,6 +66,8 @@ Example for `' '`, `'!'`, and `'"'` (dots `.` represent spaces):
 
 ---
 
+```
+
 ## Usage
 
 Run the program from the project root:
@@ -72,20 +75,30 @@ Run the program from the project root:
 ```bash
 # Empty input
 go run . "" | cat -e
+```
 
-# Single newline
+## Single newline
+```bash
 go run . "\n" | cat -e
+```
 
-# Single word
+## Single word
+```bash
 go run . "Hello\n" | cat -e
+```
 
-# Two words
+## Two words
+```bash
 go run . "Hello There" | cat -e
+```
 
-# Mixed letters and numbers
+## Mixed letters and numbers
+```bash
 go run . "1Hello 2There" | cat -e
+```
 
-Example Output
+## Example Output
+```bash
 
 student$ go run . "Hello\n" | cat -e
  _    _          _   _          $
@@ -96,25 +109,29 @@ student$ go run . "Hello\n" | cat -e
 |_|  |_|  \___| |_| |_|  \___/  $
                                 $
                                 $
+
+  ```                              
  Multiple lines with \n are supported, and an empty line is printed between blocks of ASCII art.
 
-Testing
+## Testing
 
 Unit tests are provided for each module. Run all tests with:
 
+```bash
 go test -v
-
+```
 
 Tests include:
 
-Rendering empty input
+* Rendering empty input
 
-Rendering input with only newline(s)
+* Rendering input with only newline(s)
 
-Rendering single and multi-line text
+* Rendering single and multi-line text
 
-Correct handling of trailing and double newlines
+## Correct handling of trailing and double newlines
 
+```bash
 File Structure
 ascii-art/
 ├── ascii/                # Main source code
@@ -131,7 +148,8 @@ ascii-art/
 ├── go.mod
 ├── go.sum
 └── main.go               # Entry point
+```
 
-Allowed Packages
+## Allowed Packages
 
 Only standard Go packages are allowed.
